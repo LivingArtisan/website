@@ -1,14 +1,13 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Quartz 5
+  pageTitle: LIVING ARTISAN
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
-  prefetch: viewport
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: quartz.jzhao.xyz
+  baseUrl: livingartisan.com
   ignorePatterns:
     - private
     - templates
@@ -17,24 +16,24 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
-      code: IBM Plex Mono
+      header: Lora
+      body: Lora
+      code: Lora
     colors:
       lightMode:
         light: "#faf8f8"
         lightgray: "#e5e5e5"
-        gray: "#727272"
+        gray: "#b8b8b8"
         darkgray: "#4e4e4e"
         dark: "#2b2b2b"
         secondary: "#284b63"
-        tertiary: "#587971"
+        tertiary: "#84a59d"
         highlight: rgba(143, 159, 169, 0.15)
         textHighlight: "#fff23688"
       darkMode:
         light: "#161618"
         lightgray: "#393639"
-        gray: "#7f7f7f"
+        gray: "#646464"
         darkgray: "#d4d4d4"
         dark: "#ebebec"
         secondary: "#7b97aa"
@@ -47,8 +46,10 @@ configuration:
     enableSiteMap: true
     enableRSS: true
 plugins:
-  - source: "@quartz-community/created-modified-date"
+  - source: "@quartz-community/frontmatter"
     enabled: true
+  - source: "@quartz-community/created-modified-date"
+    enabled: false
     options:
       defaultDateType: modified
       priority:
@@ -59,17 +60,29 @@ plugins:
   - source: "@quartz-community/syntax-highlighting"
     enabled: true
     options:
-      engine: opal
-    order: 60
-  - source: "@quartz-community/github-flavored-markdown"
-    enabled: true
-    order: 30
+      theme:
+        light: github-light
+        dark: github-dark
+      keepBackground: false
+    order: 20
   - source: "@quartz-community/obsidian-flavored-markdown"
     enabled: true
     options:
       enableInHtmlEmbed: false
       enableCheckbox: true
+      comments: true
+      highlight: true
+      wikilinks: true
+      callouts: true
+      mermaid: true
+      parseTags: true
+      parseBlockReferences: true
+      enableYouTubeEmbed: true
+      enableVideoEmbed: true
     order: 40
+  - source: "@quartz-community/github-flavored-markdown"
+    enabled: true
+    order: 30
   - source: "@quartz-community/table-of-contents"
     enabled: true
     order: 50
@@ -93,22 +106,34 @@ plugins:
   - source: "@quartz-community/roam"
     enabled: false
     order: 92
+  - source: "@quartz-community/quartz-fonts"
+    enabled: true
   - source: "@quartz-themes/core"
     enabled: false
     options:
-      theme: Tokyo Night
+      theme: default
       mode: both
   - source: "@quartz-community/explicit-publish"
     enabled: false
-  - source: "@quartz-community/alias-redirects"
+  - source: "@quartz-community/unlisted-pages"
     enabled: true
-  - source: "@quartz-community/short-permalinks"
+    options: {}
+    order: 45
+  - source: "@quartz-community/encrypted-pages"
     enabled: true
     options:
-      optIn: true
+      iterations: 600000
+      passwordField: password
+      unlistWhenEncrypted: false
+      outputPath: static/encryptedContentIndex.json
+  - source: "@quartz-community/stacked-pages"
+    enabled: false
     layout:
-      position: beforeBody
-      priority: 25
+      position: afterBody
+      priority: 50
+      display: all
+  - source: "@quartz-community/alias-redirects"
+    enabled: true
   - source: "@quartz-community/favicon"
     enabled: true
   - source: "@quartz-community/og-image"
@@ -124,17 +149,17 @@ plugins:
   - source: "@quartz-community/tag-page"
     enabled: true
   - source: "@quartz-community/explorer"
-    enabled: true
+    enabled: false
     layout:
       position: left
       priority: 50
   - source: "@quartz-community/graph"
-    enabled: true
+    enabled: false
     layout:
       position: right
       priority: 10
   - source: "@quartz-community/search"
-    enabled: true
+    enabled: false
     layout:
       position: left
       priority: 20
@@ -147,12 +172,12 @@ plugins:
       position: right
       priority: 50
   - source: "@quartz-community/article-title"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 10
   - source: "@quartz-community/content-meta"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 20
@@ -163,8 +188,9 @@ plugins:
       priority: 30
   - source: "@quartz-community/page-title"
     enabled: true
+    priority: 1
     layout:
-      position: left
+      position: beforeBody
       priority: 10
   - source: "@quartz-community/darkmode"
     enabled: true
@@ -182,7 +208,7 @@ plugins:
     enabled: true
     layout:
       position: beforeBody
-      priority: 5
+      priority: 10
       condition: not-index
   - source: "@quartz-community/comments"
     enabled: false
@@ -196,8 +222,7 @@ plugins:
     enabled: true
     options:
       links:
-        GitHub: https://github.com/jackyzha0/quartz
-        Discord Community: https://discord.gg/cRFFHYye7t
+        YouTube: https://www.youtube.com/@LivingArtisan
     layout:
       position: footer
       priority: 50
@@ -230,24 +255,13 @@ plugins:
       position: beforeBody
       priority: 15
       display: all
-  - source: "@quartz-community/unlisted-pages"
-    enabled: true
-    options: {}
-    order: 45
-  - source: "@quartz-community/encrypted-pages"
+  - source: "@quartz-community/obsidian-plugin-excalidraw"
     enabled: true
     options:
-      iterations: 600000
-      passwordField: password
-      unlistWhenEncrypted: false
-      outputPath: static/encryptedContentIndex.json
-    order: 900
-  - source: "@quartz-community/stacked-pages"
-    enabled: false
-    layout:
-      position: afterBody
-      priority: 50
-      display: all
+      enableInteraction: true
+      darkMode: auto
+      exportPadding: 20
+    order: 50
 layout:
   groups:
     toolbar:
@@ -260,16 +274,17 @@ layout:
         beforeBody: []
         left: []
         right: []
-    content: {}
+    content:
+      template: full-width
     folder:
       exclude:
         - reader-mode
-        - graph
-        - backlinks
+      positions:
+        right: []
     tag:
       exclude:
         - reader-mode
-        - graph
-        - backlinks
+      positions:
+        right: []
     canvas: {}
     bases: {}
