@@ -2,7 +2,7 @@
 publish: true
 title: Living Artisan
 created: 2026-12-21T18:35:13.532Z
-modified: 2026-12-21T21:06:03.554Z
+modified: 2026-12-22T03:14:49.781Z
 cssclasses:
   - list_card_style
 ---
@@ -10,7 +10,14 @@ cssclasses:
 
 - [[Ambient Music]]
 
-testing online edit
+
+
+This is all under reconstruction ....
+
+
+
+Take 2 ...
+Push 3....
 
 * Ambient Downtempo Fusion - Loopy Pro + Akai Force - Improv Practice 11/9/26 
 ![](https://www.youtube.com/watch?v=dHXv68_Ki-c)
