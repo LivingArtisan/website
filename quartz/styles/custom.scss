@@ -1,3 +1,29 @@
 @use "./variables.scss" as *;
 
 // put your custom CSS here!
+.page > #quartz-body {
+  .center,
+  footer {
+    max-width: 1000px; // Default is ~750px; increase or set to 100% for edge-to-edge
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.markdown-preview-view.list_card_style ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.markdown-preview-view.list_card_style ul li {
+    box-shadow: 0px 0px 5px 0px rgba(0, 0, 0, 0.391);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+
+.markdown-preview-view.list_card_style .list-bullet {
+    display: none;
+}
