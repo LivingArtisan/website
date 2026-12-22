@@ -10,7 +10,7 @@ on:
  concurrency:
   group: "pages"
   cancel-in-progress: false
- jobs:
+jobs:
   build:
     runs-on: ubuntu-latest
     steps:
