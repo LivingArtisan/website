@@ -10,14 +10,7 @@ cssclasses:
 
 - [[Ambient Music]]
 
-
-
-This is all under reconstruction ....
-
-
-
-Take 2 ...
-Push 3....
+testing online edit
 
 * Ambient Downtempo Fusion - Loopy Pro + Akai Force - Improv Practice 11/9/26 
 ![](https://www.youtube.com/watch?v=dHXv68_Ki-c)
